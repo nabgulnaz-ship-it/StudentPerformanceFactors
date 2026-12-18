@@ -1,0 +1,70 @@
+СВОДКА КОМАНД: ПУБЛИКАЦИЯ ПРОЕКТА НА GITHUB
+Проект: Student Performance ML (прогнозирование успеваемости студентов)
+
+============================================================
+1. ПОДГОТОВКА
+============================================================
+
+git --version                              # проверка, что Git установлен
+cd C:\Mother\Inno\Global_project\student_performance_project   # переход в папку проекта
+git init                                   # инициализация локального Git-репозитория
+git config --global user.name "Гульназ Набиуллина"    # имя автора коммитов
+git config --global user.email "nabgulnaz@gmail.com"  # почта, привязанная к аккаунту GitHub
+
+============================================================
+2. НАСТРОЙКА ИГНОРИРОВАНИЯ СЛУЖЕБНЫХ ФАЙЛОВ
+============================================================
+
+Add-Content .gitignore "~`$*"              # правило для временных файлов Word (~$*.docx)
+
+В .gitignore также внесены:
+  .env                  — секреты не должны попадать в репозиторий
+  data/raw/*            — тяжёлые исходные данные
+  models/*.joblib       — сохранённые модели
+  __pycache__/          — кэш Python
+  .pytest_cache/        — кэш тестов
+  *.pyc                 — скомпилированный байт-код
+
+============================================================
+3. ПРОВЕРКА СОСТАВА КОММИТА
+============================================================
+
+git status                                 # просмотр файлов, попадающих в коммит
+git ls-files | Select-String "\.env$"     # проверка, что .env не отслеживается
+git ls-files data                          # проверка, какие файлы из data/ закоммичены
+
+============================================================
+4. КОММИТЫ
+============================================================
+
+git add .gitignore .env.example requirements.txt README.md
+git commit -m "chore: project config and documentation"
+
+git add sql/
+git commit -m "feat: data layers SQL schema"
+
+git add src/
+git commit -m "feat: ETL pipeline and model training code"
+
+git add api/ streaming/ tests/ deployment/
+git commit -m "feat: FastAPI, Kafka streaming, tests and Docker deployment"
+
+git add data/samples/
+git commit -m "data: add sample dataset for quick start"
+
+git commit --amend -m "feat: initial project structure, ETL and data layers"
+# правка первого коммита (исправление .gitignore и подписи автора)
+
+============================================================
+5. ПОДКЛЮЧЕНИЕ УДАЛЁННОГО РЕПОЗИТОРИЯ И ПУБЛИКАЦИЯ
+============================================================
+
+git branch -M main                          # переименование ветки в main
+git remote add origin https://github.com/nabgulnaz-ship-it/StudentPerformanceFactors.git
+git remote -v                               # проверка привязанного адреса
+git remote set-url origin https://github.com/nabgulnaz-ship-it/StudentPerformanceFactors.git
+                                            # исправление адреса remote (если origin уже существует)
+git push -u origin main                     # первая публикация репозитория
+git push -u origin main --force             # принудительная перезапись истории при повторной заливке
+
+
